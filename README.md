@@ -3,7 +3,7 @@
 > **ESPRIT — 4e Année Ingénierie IA (`G2 - 4IA4`) | Module : Robotique et IA | Encadrant : M. Bilel Charfi**
 
 Projet d'ingénierie robotique complet articulé en **deux phases de développement successives** :
-1. **`v1/` (Prototype Baseline)** — Conception matérielle double-rail & firmware Arduino/Wokwi, jeux de données capteurs (`6 000 × 9`) & vision **D-Fire** (`21 527` images), modèle embarqué **YOLOv8n** (`ONNX` / `NCNN`), Arbre de Décision V1 (`46` feuilles, header C `tree_rules_arduino.h`), simulateur 2D Pygame (`S1`–`S3`) et nœud temps réel Raspberry Pi avec garde-fous `SafetyOverride`.
+1. **`v1/` (Prototype Baseline)** — Architecture matérielle **Raspberry Pi 4/5 + ESP8266 NodeMCU (`esp8266_smoke_flame.ino`)** avec câblage double-rail, jeux de données capteurs (`6 000 × 9`) & vision **D-Fire** (`21 527` images), modèle embarqué **YOLOv8n** (`ONNX` / `NCNN`), Arbre de Décision V1 (`movement_tree.joblib`, `tree_rules.txt`, `46` feuilles), simulateur 2D Pygame (`S1`–`S3`) et nœud temps réel Raspberry Pi avec garde-fous `SafetyOverride`.
 2. **`v2/` (Évolution *Physics-Informed*)** — Intégration de **5 lois physiques réelles** (Fick 2D + Neumann, Stefan–Boltzmann + Newton, Acoustique de Laplace, Dynamique de Newton + champs de potentiels $1/d^2$, Loi d'Ohm / LiPo), dataset V2 (`12` variables), Arbre de Décision V2 (`24` feuilles, `98,75 %` Accuracy, `99,50 %` Recall Sécurité), simulateur V2 (`S1`–`S4` foyer caché localisé en `46` pas, `0` choc mur, `-7,08 °C`, `-20,1 %` courant crête) et benchmark scientifique A/B (`Physique OFF` vs `ON`).
 
 ---
@@ -14,7 +14,7 @@ Chaque membre de l'équipe prend en charge une **étape technique complète de b
 
 | Étape | Membre | Branche Git | Périmètre technique (`V1 → V2`) |
 |---|---|---|---|
-| **Étape 1** | **Ilyes Zaabouti** | `stage-1/ilyes-hardware-wokwi-embedded` | Architecture matérielle double-rail, nomenclature & câblage, circuit Arduino/Wokwi (`sketch.ino`, `diagram.json`), headers C embarqués V1/V2 (`tree_rules_arduino*.h`), scripts et schémas d'architecture |
+| **Étape 1** | **Ilyes Zaabouti** | `stage-1/ilyes-hardware-esp8266-architecture` | Architecture matérielle double-rail, nomenclature & câblage ESP8266/RPi, firmware ESP8266 NodeMCU (`esp8266_smoke_flame.ino`), scripts et schémas d'architecture V1/V2 |
 | **Étape 2** | **Eya Jallouli** | `stage-2/eya-datasets-and-eda` | Générateurs et datasets capteurs V1 (`9` var.) & V2 *Physics-Informed* (`12` var.), métriques/EDA **D-Fire**, figure `dataset_analysis.png` et échantillons d'images de test |
 | **Étape 3** | **Khaoula Riahi** | `stage-3/khaoula-computer-vision-yolov8n` | Entraînement et optimisation **YOLOv8n** sur D-Fire (notebooks baseline & optimisé), poids PyTorch (`best.pt`), exports edge Raspberry Pi (`ONNX` / `NCNN`), évaluation CPU locale et planches annotées |
 | **Étape 4** | **Iyed Rabhi** | `stage-4/iyed-decision-tree-v1-to-v2` | IA décisionnelle de mouvement V1 (`9` var.) → V2 *Physics-Informed* (`12` var.), benchmark multi-modèles (vs MLP, RF, KNN), modèles `.joblib`, règles `.txt`, notebooks et figures d'évaluation |
@@ -38,7 +38,7 @@ Chaque membre de l'équipe prend en charge une **étape technique complète de b
 
 ```text
 depthinkers-smoke-robot/
-├── v1/                  # Phase 1 : Prototype Baseline (Hardware/Wokwi, Datasets, YOLOv8n, Arbre V1, Sim V1, RPi)
+├── v1/                  # Phase 1 : Prototype Baseline (Hardware ESP8266/RPi, Datasets, YOLOv8n, Arbre V1, Sim V1, RPi)
 ├── v2/                  # Phase 2 : Évolution Physics-Informed (5 lois physiques, Arbre V2, Sim V2, Benchmark A/B)
 ├── .gitignore
 ├── requirements.txt

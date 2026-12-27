@@ -2,7 +2,7 @@
 
 > **ESPRIT — 4e Année Ingénierie IA (`G2 - 4IA4`) | Module : Robotique et IA | Encadrant : M. Bilel Charfi**
 
-Première phase du robot mobile autonome combinant **capteurs physiques embarqués** (MQ-2, Flamme IR, 3× HC-SR04, DHT22), **vision par ordinateur YOLOv8n** sur Raspberry Pi (`ONNX` / `NCNN`) et **Arbre de Décision** (`scikit-learn` + export C `tree_rules_arduino.h`) pour la navigation autonome sécurisée.
+Première phase du robot mobile autonome combinant **capteurs physiques embarqués** (MQ-2, Flamme IR, 3× HC-SR04, DHT22 via **ESP8266 NodeMCU**), **vision par ordinateur YOLOv8n** sur **Raspberry Pi 4/5** (`ONNX` / `NCNN`) et **Arbre de Décision** (`scikit-learn`, `movement_tree.joblib` / `tree_rules.txt`) pour la navigation autonome sécurisée.
 
 ---
 
@@ -11,17 +11,17 @@ Première phase du robot mobile autonome combinant **capteurs physiques embarqu�
 ```text
 v1/
 ├── hardware/
-│   └── BOM_et_Cablage.md          # Nomenclature matérielle, câblage Arduino/ESP8266 & double rail 5V/LiPo
+│   ├── BOM_et_Cablage.md          # Nomenclature matérielle, câblage ESP8266/RPi & double rail 5V/LiPo
+│   └── esp8266_smoke_flame.ino    # Firmware ESP8266 NodeMCU (AP Wi-Fi ESP8266-FireGuard, JSON /data)
 ├── simulation/
-│   ├── robot_sim.py               # Simulateur 2D Pygame (scénarios S1-S3, Upload Photo, DroidCam)
-│   └── wokwi/                     # Circuit électronique Arduino Uno (sketch.ino, diagram.json, README.md)
+│   └── robot_sim.py               # Simulateur 2D Pygame (scénarios S1-S3, Upload Photo, DroidCam)
 ├── ai_vision/
 │   ├── weights/                   # Poids YOLOv8n D-Fire (best.pt, best_640.onnx, best_ncnn_640/)
 │   ├── samples/                   # Images de test (fire_and_smoke, smoke, no_fire, sunset_glare)
 │   ├── evaluate_prototype.py      # Benchmark CPU local & planches annotées YOLOv8n
 │   └── rpi_robot_node.py          # Nœud temps réel Raspberry Pi (Vision + Capteurs + Arbre + SafetyOverride)
 ├── ai_movement/
-│   ├── models/                    # movement_tree.joblib, tree_rules.txt, tree_rules_arduino.h
+│   ├── models/                    # movement_tree.joblib, tree_rules.txt
 │   ├── generate_dataset.py        # Génération du dataset capteurs + vision (6 000 échantillons, 6 actions)
 │   └── train_decision_tree.py     # Entraînement, benchmark vs MLP/RF/KNN & figures
 ├── data/
@@ -48,7 +48,7 @@ v1/
 | Dataset | Source / Lien officiel | Volume & Répartition | Prétraitements & Résultats clés |
 |---|---|---|---|
 | **D-Fire (Vision YOLOv8n)** | [GitHub `gaiasd/DFireDataset`](https://github.com/gaiasd/DFireDataset) / [Kaggle YOLO](https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo) | **21 527 images** (`0` label manquant) : Train `14 122`, Val `3 099`, Test `4 306` | `45,7 %` d'images négatives (*hard negatives*, `9 838`) limitant les fausses alarmes à **`1,55 %`**, sur-échantillonnage `+1 914` petits feux, Recall danger **`94,61 %`**. |
-| **Capteurs+Vision (Arbre V1)** | `v1/data/robot_movement_dataset.csv` (`v1/ai_movement/generate_dataset.py`) | **6 000 échantillons × 10 col.** (`1 000`/classe, `6` actions) | Split stratifié `80 % / 20 %` + CV 5-fold → Arbre V1 **`98,42 %` Accuracy**, `46` feuilles, header C `tree_rules_arduino.h`. |
+| **Capteurs+Vision (Arbre V1)** | `v1/data/robot_movement_dataset.csv` (`v1/ai_movement/generate_dataset.py`) | **6 000 échantillons × 10 col.** (`1 000`/classe, `6` actions) | Split stratifié `80 % / 20 %` + CV 5-fold → Arbre V1 **`98,42 %` Accuracy**, `46` feuilles, règles `tree_rules.txt`. |
 
 ---
 

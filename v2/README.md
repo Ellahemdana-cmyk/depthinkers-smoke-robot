@@ -45,7 +45,7 @@ python v2/docs/generate_diagrams_v2.py
 ## Contenu de `v2/`
 
 - `physics/` : implémentation autonome des 5 lois physiques (`physical_laws.py`)
-- `ai_movement/` : génération du dataset V2 (`12` var.), entraînement de l'Arbre V2, `movement_tree_v2.joblib`, `tree_rules_v2.txt`, `tree_rules_arduino_v2.h`
+- `ai_movement/` : génération du dataset V2 (`12` var.), entraînement de l'Arbre V2, `movement_tree_v2.joblib`, `tree_rules_v2.txt`
 - `ai_vision/` : poids YOLOv8n (`weights/best.pt`) et échantillons de test (`samples/`)
 - `simulation/` : simulateur 2D interactif (`robot_sim_v2.py`) et benchmark A/B (`benchmark_physics_ab.py`)
 - `data/` : `robot_movement_dataset_v2.csv` (`6 000` lignes) et métriques JSON

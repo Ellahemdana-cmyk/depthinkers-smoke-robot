@@ -2,7 +2,7 @@
 
 Conçu pour le robot Depthinkers :
 1. Acquisition caméra -> inférence YOLOv8n (NCNN / ONNX / PyTorch) + lissage 5/10 frames.
-2. Lecture des capteurs (HTTP JSON ESP8266 `/data`, UART série Arduino, ou `--mock-sensors`).
+2. Lecture des capteurs (HTTP JSON ESP8266 `/data`, ou `--mock-sensors`).
 3. Fusion en vecteur de 9 variables -> prédiction par l'Arbre de Décision `movement_tree.joblib`.
 4. Couche matérielle/logicielle `SafetyOverride` garantissant le recul en cas de feu proche.
 """
@@ -44,7 +44,7 @@ THRESHOLDS = {"smoke": 0.30, "fire": 0.35}
 
 @dataclass
 class SensorTelemetry:
-    """Mesures instantanées issues de l'ESP8266 / Arduino."""
+    """Mesures instantanées issues de l'ESP8266 NodeMCU."""
 
     dist_front_cm: float = 180.0
     dist_left_cm: float = 150.0
