@@ -509,7 +509,7 @@ class ElectromechanicalPowerModel:
         self.v_bat = float(v_bat)
         self.cap_mah = float(cap_mah)
         self.total_wh = (self.v_bat * self.cap_mah) / 1000.0  # ~16.28 Wh
-        self.p_logic_w = float(p_logic_w)  # RPi + ESP8266 + capteurs (sur rail séparé)
+        self.p_logic_w = float(p_logic_w)  # Électronique logique + capteurs simulés
         self.r_arm_ohm = float(r_arm_ohm)
         self.reset()
 
